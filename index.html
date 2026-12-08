@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#F5F4EF">
+
+    <title>anchor</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <div class="shell">
+        <!-- Compact top navigation -->
+        <header class="site-header">
+            <div class="header-inner">
+                <a class="logo" href="#today" aria-label="Anchor home">
+                    <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+                        <path d="M16 3v26M3 16h26M7 7l18 18M25 7 7 25"
+                            fill="none" stroke="currentColor" stroke-width="2.2"
+                            stroke-linecap="round"/>
+                        <circle cx="16" cy="16" r="4" fill="currentColor"/>
+                    </svg>
+                    <span>anchor<span class="logo-dot"></span></span>
+                </a>
+
+                <nav class="site-nav" aria-label="Main navigation">
+                    <button type="button" data-page="today">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/></svg>
+                        <span>Today</span>
+                    </button>
+                    <button type="button" data-page="tasks">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 6 2 2 3-3m-5 8 2 2 3-3m-5 8 2 2 3-3M12 7h8m-8 7h8m-8 7h8"/></svg>
+                        <span>Tasks</span>
+                    </button>
+                    <button type="button" data-page="calendar">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 4h2m4 0h2m-8 3h2"/></svg>
+                        <span>Calendar</span>
+                    </button>
+                    <button type="button" data-page="journal">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="15" height="18" rx="2"/><path d="M9 3v18m3-14h5m-5 4h5"/></svg>
+                        <span>Journal</span>
+                    </button>
+                    <button type="button" data-page="insights">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M6 16v-4m6 4V5m6 11V9"/></svg>
+                        <span>Insights</span>
+                    </button>
+                    <button type="button" data-page="profile">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg>
+                        <span>Profile</span>
+                    </button>
+                </nav>
+
+                <button type="button" class="theme-toggle" id="theme" aria-label="Toggle dark mode" title="Toggle theme">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 13.35A9 9 0 1 1 10.65 3.1a7 7 0 0 0 10.25 10.25Z"/></svg>
+                    <span>Theme</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main content -->
+        <main id="main" tabindex="-1">
+            <div class="top">
+                <div id="date"></div>
+                <span class="top-motto">Make space for yourself.</span>
+            </div>
+
+            <div id="notice" role="status" aria-live="polite"></div>
+
+            <!-- Application views are rendered by app.js -->
+            <div id="view"></div>
+
+            <footer>
+                Anchor is not a clinical or crisis service. 
+            </footer>
+        </main>
+    </div>
+
+    <!-- Shared form dialog -->
+    <dialog id="dialog" aria-labelledby="modal-title">
+        <form id="editor">
+            <div class="modal-head">
+                <h2 id="modal-title"></h2>
+                <button
+                    type="button"
+                    class="icon-btn"
+                    id="dismiss"
+                    aria-label="Close"
+                >
+                    ×
+                </button>
+            </div>
+
+            <div id="fields"></div>
+            <div id="form-error" role="alert"></div>
+
+            <div class="modal-actions">
+                <button type="button" class="outline" id="cancel">
+                    Cancel
+                </button>
+                <button class="primary" type="submit">
+                    Save
+                </button>
+            </div>
+        </form>
+    </dialog>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>
